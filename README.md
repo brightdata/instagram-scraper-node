@@ -268,6 +268,10 @@ const job = await client.scrape.instagram.discoverPostsByProfileURL(
 const result = await job.toResult({ pollTimeout: 600_000 });
 if (!result.success) throw new Error(`${result.status}: ${result.error}`);
 for (const post of result.data) {
+  if (post.error) {
+    console.log("error row:", post.error);
+    continue;
+  }
   console.log(post.date_posted, post.content_type, post.url);
 }
 await client.close();
